@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Mapa | Anfíbios do Iguaçu</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+<header>
+  <h1>Mapa de Gravações</h1>
+</header>
+
+<div id="mapa" style="height: 90vh;"></div>
+
+<script>
+const mapa = L.map('mapa').setView([-25.6, -54.4], 11);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap'
+}).addTo(mapa);
+
+fetch('data/gravacoes.json')
+  .then(res => res.json())
+  .then(gravacoes => {
+    gravacoes.forEach(g => {
+      if (g.lat && g.lng) {
+        L.marker([g.lat, g.lng])
+          .addTo(mapa)
+          .bindPopup(`<strong>${g.especie}</strong><br>${g.local}<br><audio controls src="audio/${g.arquivo}" style="width:100%;"></audio>`);
+      }
+    });
+  });
+</script>
+</body>
+</html>

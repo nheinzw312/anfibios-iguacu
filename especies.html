@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Espécies | Anfíbios do Iguaçu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Espécies registradas</h1>
+  <nav><a href="index.html">Início</a> | <a href="gravacoes.html">Gravações</a></nav>
+</header>
+
+<main id="lista-especies"></main>
+
+<script>
+fetch('data/especies.json')
+  .then(res => res.json())
+  .then(especies => {
+    const container = document.getElementById('lista-especies');
+    especies.forEach(e => {
+      container.innerHTML += `
+        <div class="card">
+          <img src="img/${e.foto}" alt="${e.nome_comum}">
+          <h3>${e.nome_comum}</h3>
+          <p><em>${e.nome_cientifico}</em></p>
+          <p>${e.descricao}</p>
+        </div>`;
+    });
+  });
+</script>
+</body>
+</html>

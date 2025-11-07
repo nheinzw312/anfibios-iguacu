@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Gravações | Anfíbios do Iguaçu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Gravações</h1>
+  <nav><a href="index.html">Início</a> | <a href="especies.html">Espécies</a></nav>
+</header>
+
+<main id="lista-gravacoes"></main>
+
+<script>
+fetch('data/gravacoes.json')
+  .then(res => res.json())
+  .then(gravacoes => {
+    const container = document.getElementById('lista-gravacoes');
+    gravacoes.forEach(g => {
+      container.innerHTML += `
+        <div class="card">
+          <h3>${g.especie}</h3>
+          <p><strong>Local:</strong> ${g.local}</p>
+          <p><strong>Data:</strong> ${g.data}</p>
+          <audio controls src="audio/${g.arquivo}"></audio>
+        </div>`;
+    });
+  });
+</script>
+</body>
+</html>
